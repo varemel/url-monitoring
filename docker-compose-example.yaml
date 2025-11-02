@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  url-monitoring:
+    container_name: url-monitoring
+    image: varemel/url-monitoring
+    restart: unless-stopped
+    environment:
+      - CHAT_ID=1234
+      - TOKEN=xxxxx
+      - CHECK_EVERY_N_SECONDS=60
+      - NOTIFY_FAILED_N_TIMES_IN_ROW=3
+      - URL=https://www.google.com/
