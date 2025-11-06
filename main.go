@@ -15,9 +15,10 @@ import (
 type config struct {
 	ChatId                  string `env:"CHAT_ID"`
 	Token                   string `env:"TOKEN"`
-	CheckEveryNSeconds      uint   `env:"CHECK_EVERY_N_SECONDS" default:"60"`
-	NotifyFailedNTimesInRow uint   `env:"NOTIFY_FAILED_N_TIMES_IN_ROW" default:"1"`
+	CheckEveryNSeconds      uint   `env:"CHECK_EVERY_N_SECONDS" envDefault:"60"`
+	NotifyFailedNTimesInRow uint   `env:"NOTIFY_FAILED_N_TIMES_IN_ROW" envDefault:"3"`
 	Url                     string `env:"URL"`
+	UserAgent               string `env:"USER_AGENT" envDefault:"Url monitoring"`
 }
 
 func main() {
@@ -44,16 +45,22 @@ func main() {
 
 	Log("Monitoring "+cfg.Url, "")
 
+	client := &http.Client{}
+	req, err := http.NewRequest("GET", cfg.Url, nil)
+	req.Header.Add("User-Agent", cfg.UserAgent)
+
 	for {
-		r, err := http.Get(cfg.Url)
-		if err != nil || r.StatusCode/200 != 1 {
+
+		resp, err := client.Do(req)
+
+		if err != nil || resp.StatusCode/200 != 1 {
 			errorsInRow++
 
 			var errorMsg string
 			if err != nil {
 				errorMsg = "Error: " + err.Error()
 			} else {
-				errorMsg = "Response HTTP Code = " + strconv.Itoa(r.StatusCode)
+				errorMsg = "Response HTTP Code = " + strconv.Itoa(resp.StatusCode)
 			}
 
 			Log(errorMsg, "[ERROR] ")

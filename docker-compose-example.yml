@@ -11,3 +11,4 @@ services:
       - CHECK_EVERY_N_SECONDS=60
       - NOTIFY_FAILED_N_TIMES_IN_ROW=3
       - URL=https://www.google.com/
+      - USER_AGENT=Url monitoring

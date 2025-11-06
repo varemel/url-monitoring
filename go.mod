@@ -1,4 +1,4 @@
-module http-monitoring
+module url-monitoring
 
 go 1.24
 
