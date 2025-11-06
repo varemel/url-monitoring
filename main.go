@@ -47,6 +47,10 @@ func main() {
 
 	client := &http.Client{}
 	req, err := http.NewRequest("GET", cfg.Url, nil)
+	if err != nil {
+		log.Fatal(err)
+		return
+	}
 	req.Header.Add("User-Agent", cfg.UserAgent)
 
 	for {
